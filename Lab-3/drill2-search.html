@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 3 · Drill 2 — Live Search Filter</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="bg-body-tertiary">
+    <nav class="navbar navbar-expand bg-white border-bottom fixed-top">
+      <div class="container">
+        <span class="navbar-brand fw-bold small mb-0">
+          <i class="bi bi-code-slash me-1 text-primary"></i> Lab 3 Drills
+        </span>
+        <ul class="navbar-nav gap-2 flex-row">
+          <li class="nav-item">
+            <a class="nav-link text-secondary small" href="drill1-stepper.html">
+              1. Quantity Stepper
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-semibold text-primary small" href="drill2-search.html">
+              2. Live Search
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-secondary small" href="drill3-email.html">
+              3. Email Validation
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="container py-5" style="margin-top: 40px; max-width: 600px">
+      <div class="card border rounded-4 shadow-sm p-4 p-md-5 bg-white">
+        <span class="badge text-bg-primary align-self-start mb-2">Drill 2</span>
+        <h1 class="h4 fw-bold mb-1">Live Product Search</h1>
+        <p class="text-secondary small mb-4">
+          Type below to filter the 10 hardcoded products in real time without reloading the page.
+        </p>
+
+        <form id="searchForm" class="mb-3">
+          <label for="searchInput" class="form-label small fw-semibold">
+            Search Products
+          </label>
+          <div class="input-group">
+            <span class="input-group-text bg-white">
+              <i class="bi bi-search text-secondary"></i>
+            </span>
+            <input
+              type="search"
+              id="searchInput"
+              class="form-control"
+              placeholder="e.g. MacBook, iPhone, AirPods..."
+              autocomplete="off"
+            />
+          </div>
+        </form>
+
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <small id="matchCount" class="text-secondary fw-medium">
+            Showing 10 of 10 products
+          </small>
+        </div>
+
+        <ul id="productList" class="list-group rounded-3"></ul>
+      </div>
+    </main>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const products = [
+          'MacBook Pro 16"',
+          'MacBook Air 15"',
+          "iPhone 16 Pro",
+          "iPhone 16",
+          "iPad Pro (M4)",
+          'iPad Air 11"',
+          "Apple Watch Series 10",
+          "AirPods Pro 2",
+          "Apple TV 4K",
+          "Magic Keyboard",
+        ];
+
+        const searchForm = document.getElementById("searchForm");
+        const searchInput = document.getElementById("searchInput");
+        const productList = document.getElementById("productList");
+        const matchCount = document.getElementById("matchCount");
+
+        function renderProducts(query = "") {
+          const normalized = query.trim().toLowerCase();
+          const filtered = products.filter((name) =>
+            name.toLowerCase().includes(normalized),
+          );
+
+          matchCount.textContent = `Showing ${filtered.length} of ${products.length} products`;
+
+          if (filtered.length === 0) {
+            productList.innerHTML =
+              '<li class="list-group-item text-secondary text-center py-3">No matching products found.</li>';
+            return;
+          }
+
+          productList.innerHTML = filtered
+            .map(
+              (name) =>
+                `<li class="list-group-item d-flex align-items-center justify-content-between">
+                  <span>${name}</span>
+                  <i class="bi bi-chevron-right text-secondary small"></i>
+                </li>`,
+            )
+            .join("");
+        }
+
+        searchForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+        });
+
+        searchInput.addEventListener("input", () => {
+          renderProducts(searchInput.value);
+        });
+
+        renderProducts();
+      });
+    </script>
+  </body>
+</html>

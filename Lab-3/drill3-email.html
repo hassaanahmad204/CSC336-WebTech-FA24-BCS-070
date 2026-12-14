@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 3 · Drill 3 — Real-Time Email Validation</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="bg-body-tertiary">
+    <nav class="navbar navbar-expand bg-white border-bottom fixed-top">
+      <div class="container">
+        <span class="navbar-brand fw-bold small mb-0">
+          <i class="bi bi-code-slash me-1 text-primary"></i> Lab 3 Drills
+        </span>
+        <ul class="navbar-nav gap-2 flex-row">
+          <li class="nav-item">
+            <a class="nav-link text-secondary small" href="drill1-stepper.html">
+              1. Quantity Stepper
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-secondary small" href="drill2-search.html">
+              2. Live Search
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-semibold text-primary small" href="drill3-email.html">
+              3. Email Validation
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="container py-5" style="margin-top: 40px; max-width: 540px">
+      <div class="card border rounded-4 shadow-sm p-4 p-md-5 bg-white">
+        <span class="badge text-bg-primary align-self-start mb-2">Drill 3</span>
+        <h1 class="h4 fw-bold mb-1">Real-Time Email Validation</h1>
+        <p class="text-secondary small mb-4">
+          Enter an email address below to see live validation feedback using a regular expression.
+        </p>
+
+        <form id="emailForm" novalidate>
+          <label for="emailInput" class="form-label small fw-semibold">
+            Email Address
+          </label>
+          <input
+            type="email"
+            id="emailInput"
+            class="form-control"
+            placeholder="e.g. hassaan@example.com"
+            autocomplete="email"
+          />
+
+          <div
+            id="emailFeedback"
+            class="mt-2 small d-flex align-items-center gap-2 text-secondary"
+            aria-live="polite"
+          >
+            <i class="bi bi-info-circle"></i>
+            <span>Start typing an email address to validate.</span>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const emailForm = document.getElementById("emailForm");
+        const emailInput = document.getElementById("emailInput");
+        const emailFeedback = document.getElementById("emailFeedback");
+
+        const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+        emailForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+        });
+
+        emailInput.addEventListener("input", () => {
+          const value = emailInput.value.trim();
+
+          if (value === "") {
+            emailInput.classList.remove("is-valid", "is-invalid");
+            emailFeedback.className =
+              "mt-2 small d-flex align-items-center gap-2 text-secondary";
+            emailFeedback.innerHTML =
+              '<i class="bi bi-info-circle"></i><span>Start typing an email address to validate.</span>';
+            return;
+          }
+
+          if (emailRegex.test(value)) {
+            emailInput.classList.add("is-valid");
+            emailInput.classList.remove("is-invalid");
+            emailFeedback.className =
+              "mt-2 small d-flex align-items-center gap-2 text-success fw-medium";
+            emailFeedback.innerHTML =
+              '<i class="bi bi-check-circle-fill"></i><span>Valid email address.</span>';
+          } else {
+            emailInput.classList.add("is-invalid");
+            emailInput.classList.remove("is-valid");
+            emailFeedback.className =
+              "mt-2 small d-flex align-items-center gap-2 text-danger fw-medium";
+            emailFeedback.innerHTML =
+              '<i class="bi bi-exclamation-circle-fill"></i><span>Invalid email format (expected e.g. name@example.com).</span>';
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
