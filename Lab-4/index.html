@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 4 — First API Endpoint</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/bootstrap-icons.min.css" />
+  </head>
+  <body class="bg-body-tertiary">
+    <main class="container py-5" style="max-width: 720px">
+      <div class="card border rounded-4 shadow-sm p-4 p-md-5 bg-white">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <span class="badge text-bg-primary mb-2">Lab 4</span>
+            <h1 class="h4 fw-bold mb-1">Products from Express API</h1>
+            <p class="text-secondary small mb-0">
+              Fetched dynamically from <code>GET /api/products</code>
+            </p>
+          </div>
+          <a
+            href="/api/products"
+            target="_blank"
+            class="btn btn-outline-dark btn-sm rounded-pill px-3"
+          >
+            View Raw JSON
+          </a>
+        </div>
+
+        <div id="statusMsg" class="small text-secondary mb-3">
+          Loading products...
+        </div>
+
+        <ul id="productList" class="list-group rounded-3"></ul>
+      </div>
+    </main>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", async () => {
+        const list = document.getElementById("productList");
+        const statusMsg = document.getElementById("statusMsg");
+        const apiUrl =
+          window.location.origin.startsWith("http") &&
+          window.location.port === "4000"
+            ? "/api/products"
+            : "http://localhost:4000/api/products";
+
+        try {
+          const response = await fetch(apiUrl);
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          const products = await response.json();
+
+          statusMsg.textContent = `Loaded ${products.length} products (HTTP ${response.status} OK)`;
+          list.innerHTML = products
+            .map(
+              (item) => `
+                <li class="list-group-item d-flex justify-content-between align-items-center py-3">
+                  <div>
+                    <div class="fw-semibold">${item.name}</div>
+                    <small class="text-secondary">${item.category}</small>
+                  </div>
+                  <span class="badge text-bg-dark rounded-pill px-3 py-2">
+                    $${Number(item.price).toLocaleString("en-US")}
+                  </span>
+                </li>
+              `,
+            )
+            .join("");
+        } catch (err) {
+          statusMsg.className = "alert alert-danger small py-2";
+          statusMsg.textContent =
+            "Failed to fetch /api/products. Start the server with 'npm start' inside Lab-4/.";
+          console.error(err);
+        }
+      });
+    </script>
+  </body>
+</html>
