@@ -1,0 +1,202 @@
+[
+  {
+    "id": "macbook-pro-16",
+    "name": "MacBook Pro 16\"",
+    "category": "Mac",
+    "badge": "New M3 Max",
+    "tagline": "Mind-blowing performance with Liquid Retina XDR display.",
+    "description": "The 16-inch MacBook Pro blasts forward with the M3 Max chip, an extraordinarily advanced architecture delivering monstrous performance for extreme workflows. Paired with up to 22 hours of battery life and a stunning Liquid Retina XDR display.",
+    "price": 2499,
+    "image": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=80",
+    "detailImage": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1200&q=80",
+    "alt": "MacBook Pro 16-inch",
+    "finishes": ["Space Black", "Silver"],
+    "configs": [
+      { "label": "36GB Unified Memory / 512GB SSD", "priceDelta": 0 },
+      { "label": "48GB Unified Memory / 1TB SSD", "priceDelta": 400 }
+    ],
+    "specs": {
+      "Processor": "Apple M3 Max chip with 14-core CPU and 30-core GPU",
+      "Display": "16.2-inch (diagonal) Liquid Retina XDR display; 3456-by-2234 native resolution at 254 ppi with ProMotion up to 120Hz",
+      "Memory & Storage": "36GB unified memory; 512GB ultrafast SSD storage",
+      "Battery & Power": "Up to 22 hours Apple TV playback; 140W USB-C Power Adapter with MagSafe 3",
+      "Ports & Connectivity": "SDXC slot, HDMI port, 3.5mm audio jack, MagSafe 3, and three Thunderbolt 4 (USB-C) ports",
+      "Audio & Camera": "Six-speaker sound system with force-cancelling woofers; 1080p FaceTime HD camera"
+    }
+  },
+  {
+    "id": "macbook-air-15",
+    "name": "MacBook Air 15\"",
+    "category": "Mac",
+    "badge": "Thin & Powerful",
+    "tagline": "Incredibly thin design and up to 18 hours of battery life.",
+    "description": "MacBook Air sails through work and play — and the M3 chip brings even greater capabilities to the world's most popular laptop. With up to 18 hours of battery life, you can take the superportable MacBook Air anywhere.",
+    "price": 1299,
+    "image": "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=600&q=80",
+    "detailImage": "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=1200&q=80",
+    "alt": "MacBook Air 15-inch",
+    "finishes": ["Midnight", "Starlight", "Silver"],
+    "configs": [
+      { "label": "16GB Unified Memory / 256GB SSD", "priceDelta": 0 },
+      { "label": "24GB Unified Memory / 512GB SSD", "priceDelta": 200 }
+    ],
+    "specs": {
+      "Processor": "Apple M3 chip with 8-core CPU and 10-core GPU",
+      "Display": "15.3-inch Liquid Retina display with True Tone",
+      "Memory & Storage": "16GB unified memory; 256GB SSD storage",
+      "Battery & Power": "Up to 18 hours battery life; MagSafe 3 charging",
+      "Ports & Connectivity": "Two Thunderbolt / USB 4 ports, 3.5mm headphone jack, Wi-Fi 6E",
+      "Audio & Camera": "Six-speaker sound system with Spatial Audio; 1080p FaceTime HD camera"
+    }
+  },
+  {
+    "id": "iphone-16-pro",
+    "name": "iPhone 16 Pro",
+    "category": "iPhone",
+    "badge": "Titanium Design",
+    "tagline": "A18 Pro chip, Camera Control button, and titanium finish.",
+    "description": "iPhone 16 Pro features a Grade 5 titanium design with a new, refined microblasted finish. Powered by the A18 Pro chip with 4K 120 fps Dolby Vision video and Camera Control for instant access to pro photography tools.",
+    "price": 999,
+    "image": "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=600&q=80",
+    "detailImage": "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=1200&q=80",
+    "alt": "iPhone 16 Pro",
+    "finishes": ["Desert Titanium", "Natural Titanium", "Black Titanium"],
+    "configs": [
+      { "label": "128GB Storage", "priceDelta": 0 },
+      { "label": "256GB Storage", "priceDelta": 100 },
+      { "label": "512GB Storage", "priceDelta": 300 }
+    ],
+    "specs": {
+      "Processor": "A18 Pro chip with 6-core CPU and 6-core GPU",
+      "Display": "6.3-inch Super Retina XDR OLED display with ProMotion 120Hz",
+      "Camera": "48MP Fusion, 48MP Ultra Wide, and 5x Telephoto camera",
+      "Battery & Power": "Up to 27 hours video playback; USB-C and MagSafe wireless charging",
+      "Connectivity": "5G, Wi-Fi 7, Thread, and USB 3 transfer speeds",
+      "Material": "Grade 5 titanium with Ceramic Shield front"
+    }
+  },
+  {
+    "id": "iphone-16",
+    "name": "iPhone 16",
+    "category": "iPhone",
+    "badge": "Dynamic Color",
+    "tagline": "Action button, 48MP Fusion camera, and A18 chip power.",
+    "description": "Built for Apple Intelligence, iPhone 16 pairs the custom A18 chip with Camera Control, the customizable Action button, and a 48MP Fusion camera with 2x optical-quality Telephoto.",
+    "price": 799,
+    "image": "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=600&q=80",
+    "detailImage": "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=1200&q=80",
+    "alt": "iPhone 16",
+    "finishes": ["Ultramarine", "Teal", "Black"],
+    "configs": [
+      { "label": "128GB Storage", "priceDelta": 0 },
+      { "label": "256GB Storage", "priceDelta": 100 }
+    ],
+    "specs": {
+      "Processor": "A18 chip with 6-core CPU and 5-core GPU",
+      "Display": "6.1-inch Super Retina XDR OLED display",
+      "Camera": "48MP Fusion camera with 2x Telephoto and 12MP Ultra Wide",
+      "Battery & Power": "Up to 22 hours video playback; USB-C and MagSafe",
+      "Connectivity": "5G, Wi-Fi 7, Bluetooth 5.3",
+      "Material": "Aerospace-grade aluminum with color-infused glass back"
+    }
+  },
+  {
+    "id": "ipad-pro-m4",
+    "name": "iPad Pro (M4)",
+    "category": "iPad",
+    "badge": "Ultra Thin",
+    "tagline": "Ultra Retina XDR display with groundbreaking performance.",
+    "description": "The new iPad Pro packs outrageous performance into an unbelievably thin and light design. Push the limits of what's possible on iPad with the M4 chip and the breakthrough Tandem OLED Ultra Retina XDR display.",
+    "price": 999,
+    "image": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=600&q=80",
+    "detailImage": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=1200&q=80",
+    "alt": "iPad Pro M4",
+    "finishes": ["Space Black", "Silver"],
+    "configs": [
+      { "label": "11-inch / 256GB Wi-Fi", "priceDelta": 0 },
+      { "label": "13-inch / 512GB Wi-Fi", "priceDelta": 500 }
+    ],
+    "specs": {
+      "Processor": "Apple M4 chip with hardware-accelerated ray tracing",
+      "Display": "Ultra Retina XDR Tandem OLED display with ProMotion",
+      "Memory & Storage": "8GB RAM; 256GB to 2TB storage options",
+      "Battery & Power": "All-day 10-hour battery life; USB-C with Thunderbolt",
+      "Accessories": "Supports Apple Pencil Pro and Magic Keyboard",
+      "Thickness": "5.3 mm (11-inch) / 5.1 mm (13-inch)"
+    }
+  },
+  {
+    "id": "ipad-air-11",
+    "name": "iPad Air 11\"",
+    "category": "iPad",
+    "badge": "Fresh Colors",
+    "tagline": "Supercharged by the M2 chip with Magic Keyboard support.",
+    "description": "iPad Air is supercharged by the Apple M2 chip, delivering phenomenal performance for creative apps, multitasking, and graphics-intensive games — now with a landscape 12MP Ultra Wide front camera.",
+    "price": 599,
+    "image": "https://images.unsplash.com/photo-1561154464-82e9adf32764?auto=format&fit=crop&w=600&q=80",
+    "detailImage": "https://images.unsplash.com/photo-1561154464-82e9adf32764?auto=format&fit=crop&w=1200&q=80",
+    "alt": "iPad Air",
+    "finishes": ["Blue", "Purple", "Space Gray"],
+    "configs": [
+      { "label": "128GB Wi-Fi", "priceDelta": 0 },
+      { "label": "256GB Wi-Fi", "priceDelta": 100 }
+    ],
+    "specs": {
+      "Processor": "Apple M2 chip with 8-core CPU and 9-core GPU",
+      "Display": "11-inch Liquid Retina display with P3 wide color",
+      "Camera": "12MP Wide rear camera & landscape 12MP Center Stage front camera",
+      "Battery & Power": "Up to 10 hours web surfing on Wi-Fi",
+      "Connectivity": "Wi-Fi 6E, USB-C",
+      "Accessories": "Works with Apple Pencil Pro and Magic Keyboard"
+    }
+  },
+  {
+    "id": "apple-watch-s10",
+    "name": "Apple Watch Series 10",
+    "category": "Watch",
+    "badge": "Thinnest Watch",
+    "tagline": "Our biggest display yet with sleep apnea detection notifications.",
+    "description": "Apple Watch Series 10 is a major milestone featuring our thinnest design ever and the biggest, most advanced wide-angle OLED display on an Apple Watch, plus faster charging and depth sensing.",
+    "price": 399,
+    "image": "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=600&q=80",
+    "detailImage": "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=1200&q=80",
+    "alt": "Apple Watch Series 10",
+    "finishes": ["Jet Black", "Rose Gold", "Silver"],
+    "configs": [
+      { "label": "42mm GPS", "priceDelta": 0 },
+      { "label": "46mm GPS + Cellular", "priceDelta": 130 }
+    ],
+    "specs": {
+      "Chip": "S10 SiP with 64-bit dual-core processor",
+      "Display": "Wide-angle Always-On Retina OLED up to 2000 nits",
+      "Health Sensors": "ECG, Heart Rate, Temperature, Sleep Apnea notifications",
+      "Water Resistance": "Swimproof up to 50m with depth & water temp sensors",
+      "Battery": "Up to 18 hours; 80% charge in about 30 minutes",
+      "Case": "Recycled aluminum or Grade 5 titanium"
+    }
+  },
+  {
+    "id": "airpods-pro-2",
+    "name": "AirPods Pro 2",
+    "category": "AirPods",
+    "badge": "Pro Audio",
+    "tagline": "Active Noise Cancellation with all-new Hearing Health features.",
+    "description": "AirPods Pro 2 deliver up to 2x more Active Noise Cancellation, Adaptive Audio, Conversation Awareness, and the world's first all-in-one Hearing Health experience with a clinical-grade Hearing Aid feature.",
+    "price": 249,
+    "image": "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=600&q=80",
+    "detailImage": "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=1200&q=80",
+    "alt": "AirPods Pro 2",
+    "finishes": ["White"],
+    "configs": [
+      { "label": "MagSafe Charging Case (USB-C)", "priceDelta": 0 }
+    ],
+    "specs": {
+      "Chip": "Apple H2 headphone chip; U1 chip in MagSafe Case",
+      "Audio": "Pro-level Active Noise Cancellation & Adaptive Transparency",
+      "Battery": "Up to 6 hours listening time; 30 hours total with case",
+      "Durability": "IP54 dust, sweat, and water resistant",
+      "Controls": "Touch control for volume swipe and playback",
+      "Charging": "USB-C, MagSafe, Apple Watch charger, or Qi"
+    }
+  }
+]

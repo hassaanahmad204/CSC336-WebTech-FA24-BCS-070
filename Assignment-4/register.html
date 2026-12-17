@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Create Account - Apple Store (Clone)</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body class="bg-body-tertiary">
+    <header>
+      <nav class="navbar apple-nav fixed-top border-bottom">
+        <div class="container nav-shell">
+          <a
+            class="navbar-brand text-dark me-3"
+            href="index.html"
+            aria-label="Apple Home"
+          >
+            <i class="bi bi-apple fs-5"></i>
+          </a>
+
+          <div class="nav-menu">
+            <ul class="navbar-nav gap-2 gap-md-3 flex-row">
+              <li class="nav-item">
+                <a class="nav-link text-secondary px-2 small" href="index.html"
+                  >Store</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link text-secondary px-2 small" href="cart.html"
+                  >Bag</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="d-flex align-items-center gap-3 cart-wrap">
+            <div id="authNavSlot" class="d-flex align-items-center gap-2 small">
+              <a
+                href="login.html"
+                class="text-secondary text-decoration-none small"
+                >Sign In</a
+              >
+            </div>
+            <a
+              href="cart.html"
+              class="text-dark position-relative text-decoration-none"
+              aria-label="Shopping Bag"
+            >
+              <i class="bi bi-bag fs-5"></i>
+              <span
+                id="cartBadge"
+                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-dark"
+                style="font-size: 0.6rem"
+                >0</span
+              >
+            </a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container py-5" style="max-width: 460px; margin-top: 24px">
+      <div class="card border rounded-4 shadow-sm p-4 p-md-5 bg-white">
+        <div class="text-center mb-4">
+          <i class="bi bi-person-plus fs-1 text-dark"></i>
+          <h1 class="h3 fw-bold mt-2 mb-1">Create Your Account</h1>
+          <p class="text-secondary small mb-0">
+            One account for shopping and checkout across the Apple Store.
+          </p>
+        </div>
+
+        <div
+          id="registerAlert"
+          class="alert alert-danger small py-2 d-none"
+          role="alert"
+        ></div>
+
+        <form id="registerForm" novalidate>
+          <div class="mb-3">
+            <label for="registerName" class="form-label small fw-semibold"
+              >Full Name</label
+            >
+            <input
+              type="text"
+              id="registerName"
+              class="form-control"
+              placeholder="e.g. Hassaan Ahmed"
+              autocomplete="name"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <label for="registerEmail" class="form-label small fw-semibold"
+              >Email Address</label
+            >
+            <input
+              type="email"
+              id="registerEmail"
+              class="form-control"
+              placeholder="name@example.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="mb-4">
+            <label for="registerPassword" class="form-label small fw-semibold"
+              >Password</label
+            >
+            <input
+              type="password"
+              id="registerPassword"
+              class="form-control"
+              placeholder="Minimum 6 characters"
+              autocomplete="new-password"
+              required
+            />
+          </div>
+
+          <button
+            type="submit"
+            id="registerSubmitBtn"
+            class="btn btn-apple w-100 py-2 fw-medium border-0"
+          >
+            Create Account
+          </button>
+        </form>
+
+        <p class="text-center small text-secondary mt-4 mb-0">
+          Already have an account?
+          <a href="login.html" class="text-decoration-none fw-semibold"
+            >Sign in</a
+          >
+        </p>
+      </div>
+    </main>
+  </body>
+</html>

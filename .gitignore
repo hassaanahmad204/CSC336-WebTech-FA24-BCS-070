@@ -1,0 +1,15 @@
+# Node dependencies
+node_modules/
+
+# Environment secrets (keep .env.example tracked)
+.env
+.env.local
+.env.*.local
+
+# Logs & runtime files
+npm-debug.log*
+*.log
+
+# OS junk files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Shopping Bag &amp; Checkout - Apple Store (Clone)</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body class="bg-white">
+    <header>
+      <nav class="navbar apple-nav fixed-top border-bottom">
+        <div class="container nav-shell">
+          <a
+            class="navbar-brand text-dark me-3"
+            href="index.html"
+            aria-label="Apple Home"
+          >
+            <i class="bi bi-apple fs-5"></i>
+          </a>
+
+          <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+          <label
+            for="nav-toggle"
+            class="nav-toggle-label"
+            aria-label="Toggle navigation"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </label>
+
+          <div class="nav-menu">
+            <ul class="navbar-nav gap-2 gap-md-3 flex-row">
+              <li class="nav-item">
+                <a class="nav-link text-secondary px-2 small" href="index.html"
+                  >Store</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link text-secondary px-2 small"
+                  href="index.html?category=Mac#products"
+                  >Mac</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link text-secondary px-2 small"
+                  href="index.html?category=iPad#products"
+                  >iPad</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link text-secondary px-2 small"
+                  href="index.html?category=iPhone#products"
+                  >iPhone</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link text-secondary px-2 small"
+                  href="index.html?category=Watch#products"
+                  >Watch</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link text-secondary px-2 small"
+                  href="index.html?category=AirPods#products"
+                  >AirPods</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link text-dark fw-semibold px-2 small"
+                  href="cart.html"
+                  >Bag</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="d-flex align-items-center gap-3 cart-wrap">
+            <div id="authNavSlot" class="d-flex align-items-center gap-2 small">
+              <a
+                href="login.html"
+                class="text-secondary text-decoration-none small"
+                >Sign In</a
+              >
+            </div>
+            <a
+              href="cart.html"
+              class="text-dark position-relative text-decoration-none"
+              aria-label="Shopping Bag"
+            >
+              <i class="bi bi-bag fs-5"></i>
+              <span
+                id="cartBadge"
+                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-dark"
+                style="font-size: 0.6rem"
+                >0</span
+              >
+            </a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <nav aria-label="breadcrumb" class="bg-body-tertiary border-bottom py-2">
+      <div class="container">
+        <ol class="breadcrumb mb-0 small">
+          <li class="breadcrumb-item">
+            <a href="index.html" class="text-decoration-none text-secondary"
+              >Store</a
+            >
+          </li>
+          <li
+            class="breadcrumb-item active text-dark fw-medium"
+            aria-current="page"
+          >
+            Shopping Bag
+          </li>
+        </ol>
+      </div>
+    </nav>
+
+    <main class="py-5">
+      <div class="container">
+        <div
+          class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4"
+        >
+          <div>
+            <h1 class="display-6 fw-bold mb-1">Review your bag.</h1>
+            <p class="text-secondary mb-0">
+              Free delivery and free returns on every order.
+            </p>
+          </div>
+          <div class="d-flex gap-2">
+            <a
+              href="index.html"
+              class="btn btn-apple-outline btn-sm px-3 py-2 text-decoration-none"
+            >
+              <i class="bi bi-arrow-left me-1"></i> Continue Shopping
+            </a>
+            <button
+              type="button"
+              id="clearCartBtn"
+              class="btn btn-outline-danger btn-sm rounded-pill px-3 py-2 d-none"
+            >
+              <i class="bi bi-trash3 me-1"></i> Clear Bag
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="orderConfirmation"
+          class="alert alert-success rounded-4 p-4 mb-4 d-none"
+          role="alert"
+        ></div>
+
+        <div class="row g-4">
+          <div class="col-12 col-lg-8">
+            <div
+              id="emptyCartState"
+              class="border rounded-4 p-5 text-center bg-body-tertiary d-none"
+            >
+              <i class="bi bi-bag-x fs-1 text-secondary mb-3 d-block"></i>
+              <h2 class="h4 fw-bold mb-2">Your bag is empty.</h2>
+              <p class="text-secondary mb-4">
+                Add a Mac, iPhone, iPad, Apple Watch, or AirPods from the store
+                to get started.
+              </p>
+              <a
+                href="index.html"
+                class="btn btn-apple px-4 py-2 text-decoration-none"
+              >
+                Browse Products
+              </a>
+            </div>
+
+            <div id="cartItemsContainer" class="d-flex flex-column gap-3"></div>
+
+            <section id="orderHistorySection" class="mt-5 d-none">
+              <h2 class="h5 fw-bold mb-3">Your Order History</h2>
+              <div
+                id="orderHistoryList"
+                class="d-flex flex-column gap-3"
+              ></div>
+            </section>
+          </div>
+
+          <div class="col-12 col-lg-4">
+            <div class="card border rounded-4 p-4 mb-4 bg-body-tertiary">
+              <h2 class="h5 fw-bold mb-3">Order Summary</h2>
+              <div class="d-flex justify-content-between small mb-2">
+                <span class="text-secondary"
+                  >Items (<span id="summaryItemCount">0</span>)</span
+                >
+                <span id="summarySubtotal" class="fw-medium">$0.00</span>
+              </div>
+              <div class="d-flex justify-content-between small mb-2">
+                <span class="text-secondary">Shipping</span>
+                <span class="text-success fw-medium">Free</span>
+              </div>
+              <hr class="my-3" />
+              <div class="d-flex justify-content-between align-items-baseline">
+                <span class="fw-bold fs-5">Total</span>
+                <span id="summaryTotal" class="fw-bold fs-4">$0.00</span>
+              </div>
+            </div>
+
+            <div class="card border rounded-4 p-4">
+              <h2 class="h5 fw-bold mb-1">Checkout Details</h2>
+              <p class="text-secondary small mb-3">
+                Sign in and enter your shipping details to submit your order to
+                the database.
+              </p>
+
+              <div
+                id="checkoutAuthPrompt"
+                class="alert alert-info small py-2 d-none"
+                role="alert"
+              >
+                <div class="fw-semibold mb-1">
+                  <i class="bi bi-lock-fill me-1"></i> Account required to place
+                  orders
+                </div>
+                <a href="login.html?redirect=cart.html" class="fw-semibold"
+                  >Sign in</a
+                >
+                or
+                <a href="register.html?redirect=cart.html" class="fw-semibold"
+                  >create an account</a
+                >
+                to authenticate with <code>POST /api/orders</code>.
+              </div>
+
+              <div
+                id="checkoutServerAlert"
+                class="alert alert-danger small py-2 d-none"
+                role="alert"
+              ></div>
+
+              <div
+                id="checkoutEmptyCartAlert"
+                class="alert alert-warning small py-2 d-none"
+                role="alert"
+              >
+                Please add at least one item to your bag before checking out.
+              </div>
+
+              <form id="checkoutForm" novalidate>
+                <div class="mb-3">
+                  <label for="checkoutName" class="form-label small fw-semibold"
+                    >Full Name</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="checkoutName"
+                    name="name"
+                    placeholder="e.g. Hassaan Ahmed"
+                    autocomplete="name"
+                  />
+                  <div id="errorName" class="invalid-feedback"></div>
+                </div>
+
+                <div class="mb-3">
+                  <label
+                    for="checkoutEmail"
+                    class="form-label small fw-semibold"
+                    >Email Address</label
+                  >
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="checkoutEmail"
+                    name="email"
+                    placeholder="e.g. name@example.com"
+                    autocomplete="email"
+                  />
+                  <div id="errorEmail" class="invalid-feedback"></div>
+                </div>
+
+                <div class="mb-3">
+                  <label
+                    for="checkoutPhone"
+                    class="form-label small fw-semibold"
+                    >Phone Number</label
+                  >
+                  <input
+                    type="tel"
+                    class="form-control"
+                    id="checkoutPhone"
+                    name="phone"
+                    placeholder="e.g. +92 300 1234567"
+                    autocomplete="tel"
+                  />
+                  <div id="errorPhone" class="invalid-feedback"></div>
+                </div>
+
+                <div class="mb-4">
+                  <label
+                    for="checkoutAddress"
+                    class="form-label small fw-semibold"
+                    >Shipping Address</label
+                  >
+                  <textarea
+                    class="form-control"
+                    id="checkoutAddress"
+                    name="address"
+                    rows="3"
+                    placeholder="House #, Street, City, Postal Code"
+                    autocomplete="street-address"
+                  ></textarea>
+                  <div id="errorAddress" class="invalid-feedback"></div>
+                </div>
+
+                <button
+                  type="submit"
+                  id="placeOrderBtn"
+                  class="btn btn-apple w-100 py-2 fw-medium border-0"
+                >
+                  Place Order
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+    <footer
+      class="bg-body-tertiary border-top pt-5 pb-4 mt-5 text-secondary"
+      style="font-size: 0.75rem"
+    >
+      <div class="container">
+        <div
+          class="d-flex flex-column flex-md-row justify-content-between align-items-center"
+        >
+          <p class="m-0 mb-2 mb-md-0">
+            &copy; 2026 Apple Inc. All rights reserved. Built for Web
+            Technologies Assignment 4.
+          </p>
+          <div class="d-flex gap-3">
+            <a href="index.html" class="text-secondary text-decoration-none"
+              >Store</a
+            >
+            <a href="login.html" class="text-secondary text-decoration-none"
+              >Sign In</a
+            >
+            <a href="register.html" class="text-secondary text-decoration-none"
+              >Create Account</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
