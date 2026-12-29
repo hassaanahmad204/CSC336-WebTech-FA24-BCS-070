@@ -1,0 +1,24 @@
+<%- include("partials/header", { pageTitle: typeof pageTitle !== "undefined" ? pageTitle : "Not Found - Apple Store" }) %>
+
+    <main class="py-5">
+      <div class="container py-5">
+        <div class="row justify-content-center">
+          <div class="col-12 col-md-8 col-lg-6">
+            <div class="bg-body-tertiary border rounded-4 p-5 text-center">
+              <div class="display-4 fw-bold text-dark mb-2">404</div>
+              <h1 class="h3 fw-bold mb-2">
+                <%= typeof heading !== "undefined" ? heading : "Page not found" %>
+              </h1>
+              <p class="text-secondary mb-4">
+                <%= typeof message !== "undefined" ? message : "The page you requested could not be found." %>
+              </p>
+              <a href="/" class="btn btn-apple px-4 py-2 fw-medium border-0">
+                Back to Store
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+<%- include("partials/footer") %>

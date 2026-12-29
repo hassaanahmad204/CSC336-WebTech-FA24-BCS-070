@@ -1,4 +1,4 @@
-<%- include("partials/header", { pageTitle: 'Buy MacBook Pro 16" - Apple Store (Clone)' }) %>
+<%- include("partials/header", { pageTitle: `${product.name} - Apple Store (Clone)` }) %>
 
     <nav aria-label="breadcrumb" class="bg-body-tertiary border-bottom py-2">
       <div class="container">
@@ -7,10 +7,10 @@
             <a href="/" class="text-decoration-none text-secondary">Store</a>
           </li>
           <li class="breadcrumb-item">
-            <a href="/#products" class="text-decoration-none text-secondary">Mac</a>
+            <a href="/#products" class="text-decoration-none text-secondary"><%= product.category %></a>
           </li>
           <li class="breadcrumb-item active text-dark fw-medium" aria-current="page">
-            MacBook Pro 16"
+            <%= product.name %>
           </li>
         </ol>
       </div>
@@ -25,24 +25,32 @@
               style="top: 70px"
             >
               <img
-                src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1200&q=80"
+                src="<%= product.image %>"
                 class="img-fluid rounded-3 object-fit-contain mh-100"
-                alt="MacBook Pro 16-inch"
+                alt="<%= product.name %>"
               />
             </div>
           </div>
 
           <div class="col-12 col-md-6">
-            <span class="badge text-bg-warning text-uppercase px-2 py-1 mb-2">Mac</span>
-            <h1 class="display-6 fw-bold mb-1">MacBook Pro 16"</h1>
-            <p class="text-secondary mb-2">In stock</p>
-            <div class="fs-2 fw-bold text-dark mb-3">Rs. 2,499.00</div>
+            <span class="badge text-bg-warning text-uppercase px-2 py-1 mb-2">
+              <%= product.category %>
+            </span>
+            <h1 class="display-6 fw-bold mb-1"><%= product.name %></h1>
+            <p class="mb-2">
+              <% if (product.stock > 0) { %>
+                <span class="badge text-bg-success">In stock</span>
+                <span class="text-secondary small ms-2">(<%= product.stock %> available)</span>
+              <% } else { %>
+                <span class="badge text-bg-danger">Out of stock</span>
+              <% } %>
+            </p>
+            <div class="fs-2 fw-bold text-dark mb-3">
+              Rs. <%= Number(product.price).toFixed(2) %>
+            </div>
 
             <p class="text-secondary fs-6 leading-relaxed mb-4">
-              The 16-inch MacBook Pro blasts forward with the M3 Max chip, an
-              extraordinarily advanced architecture delivering monstrous
-              performance for extreme workflows. Paired with up to 22 hours of
-              battery life and a stunning Liquid Retina XDR display.
+              <%= product.description %>
             </p>
 
             <div class="d-grid gap-2 d-sm-flex mb-4">
