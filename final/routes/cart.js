@@ -55,8 +55,11 @@ router.get("/", async (req, res, next) => {
 
       if (droppedCount > 0) {
         req.session.cart = survivingCart;
-        req.flash(
-          "error",
+        res.locals.cartCount = survivingCart.reduce(
+          (sum, entry) => sum + entry.qty,
+          0,
+        );
+        res.locals.flash.error.push(
           droppedCount === 1
             ? "A product in your cart was removed because it is no longer available in the catalog."
             : `${droppedCount} products in your cart were removed because they are no longer available in the catalog.`,
@@ -64,8 +67,8 @@ router.get("/", async (req, res, next) => {
       }
     } else if (rawCart.length > 0) {
       req.session.cart = [];
-      req.flash(
-        "error",
+      res.locals.cartCount = 0;
+      res.locals.flash.error.push(
         "Unavailable products were removed from your cart.",
       );
     }
@@ -88,10 +91,6 @@ router.get("/", async (req, res, next) => {
       grandTotal,
       freeShippingThreshold: FREE_SHIPPING_THRESHOLD_T,
       maxCartQty: MAX_CART_QTY_Q,
-      flashMessages: {
-        success: req.flash("success"),
-        error: req.flash("error"),
-      },
     });
   } catch (err) {
     return next(err);

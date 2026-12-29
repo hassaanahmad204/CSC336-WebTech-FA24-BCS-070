@@ -1,21 +1,6 @@
 <%- include("partials/header", { pageTitle: "Apple Store (Clone) - Shop Mac, iPhone, iPad & More" }) %>
 
     <main>
-      <% if (typeof flashMessages !== "undefined" && (flashMessages.success.length || flashMessages.error.length)) { %>
-        <div class="container pt-4">
-          <% flashMessages.success.forEach((msg) => { %>
-            <div class="alert alert-success border rounded-4 mb-2" role="alert">
-              <%= msg %>
-            </div>
-          <% }) %>
-          <% flashMessages.error.forEach((msg) => { %>
-            <div class="alert alert-danger border rounded-4 mb-2" role="alert">
-              <%= msg %>
-            </div>
-          <% }) %>
-        </div>
-      <% } %>
-
       <section class="bg-body-tertiary py-5 text-center">
         <div class="container py-3">
           <h1 class="display-5 fw-bold">

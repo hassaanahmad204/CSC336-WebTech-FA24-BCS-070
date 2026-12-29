@@ -5,6 +5,8 @@ const mongoose = require("mongoose");
 const session = require("express-session");
 const flash = require("connect-flash");
 
+const requestLogger = require("./middleware/logger");
+const setTemplateLocals = require("./middleware/locals");
 const shopRouter = require("./routes/shop");
 const cartRouter = require("./routes/cart");
 
@@ -18,6 +20,9 @@ const SESSION_SECRET =
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
+
+// Custom request logger registered first so all requests are timed and logged
+app.use(requestLogger);
 
 app.use(express.static(path.join(__dirname, "public")));
 app.use(express.urlencoded({ extended: false }));
@@ -34,6 +39,9 @@ app.use(
   }),
 );
 app.use(flash());
+
+// Populate res.locals.cartCount and res.locals.flash before routes
+app.use(setTemplateLocals);
 
 app.use("/", shopRouter);
 app.use("/cart", cartRouter);

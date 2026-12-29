@@ -18,21 +18,6 @@
 
     <main class="py-5">
       <div class="container">
-        <% if (typeof flashMessages !== "undefined" && (flashMessages.success.length || flashMessages.error.length)) { %>
-          <div class="mb-4">
-            <% flashMessages.success.forEach((msg) => { %>
-              <div class="alert alert-success border rounded-4 mb-2" role="alert">
-                <%= msg %>
-              </div>
-            <% }) %>
-            <% flashMessages.error.forEach((msg) => { %>
-              <div class="alert alert-danger border rounded-4 mb-2" role="alert">
-                <%= msg %>
-              </div>
-            <% }) %>
-          </div>
-        <% } %>
-
         <div class="row g-4 g-lg-5">
           <div class="col-12 col-md-6">
             <div

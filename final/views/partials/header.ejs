@@ -78,3 +78,18 @@
         </div>
       </nav>
     </header>
+
+    <% if (typeof flash !== "undefined" && ((flash.success && flash.success.length) || (flash.error && flash.error.length))) { %>
+      <div class="container pt-4">
+        <% (flash.success || []).forEach((msg) => { %>
+          <div class="alert alert-success border rounded-4 mb-2" role="alert">
+            <%= msg %>
+          </div>
+        <% }) %>
+        <% (flash.error || []).forEach((msg) => { %>
+          <div class="alert alert-danger border rounded-4 mb-2" role="alert">
+            <%= msg %>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
