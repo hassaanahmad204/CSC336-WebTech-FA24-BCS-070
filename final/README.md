@@ -1,12 +1,16 @@
-Assignment 2 — Responsive E-Commerce Site
+# Web Technologies (CSC336) — Lab Final
 
-Reference Site Details
+- **Student Name:** Hassaan Ahmad
+- **Registration Number:** FA24-BCS-070
 
-Site Name: Apple Store
+## Personal Numbers (from Roll No. `FA24-BCS-070`)
 
-Full URL: https://www.apple.com/store
+- **N** = `70` (last two digits of `070`)
+- **P** = `(70 mod 5) + 8 = 8` (number of products to seed into MongoDB)
+- **Q** = `(70 mod 5) + 3 = 3` (maximum quantity of one product allowed in cart)
+- **T** = `70 x 100 = 7000` (order subtotal in Rs. from which shipping is free)
 
-About the Project
+## Reference Site
 
-This project is a static, responsive front-end clone modeled on the minimalist design system of the official Apple Store. It features an 8-product catalog grid on the homepage and a dedicated MacBook Pro detail page complete with hardware specifications, configuration options, and a quantity selector. Built using Bootstrap 5 and semantic HTML5, the entire layout dynamically reflows across phone (~375px), tablet (~768px), and desktop viewports.
-![alt text](homepage-desktop.png)
+- **Site Name:** Apple Store (Clone)
+- **URL:** https://www.apple.com/store
