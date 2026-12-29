@@ -18,6 +18,21 @@
 
     <main class="py-5">
       <div class="container">
+        <% if (typeof flashMessages !== "undefined" && (flashMessages.success.length || flashMessages.error.length)) { %>
+          <div class="mb-4">
+            <% flashMessages.success.forEach((msg) => { %>
+              <div class="alert alert-success border rounded-4 mb-2" role="alert">
+                <%= msg %>
+              </div>
+            <% }) %>
+            <% flashMessages.error.forEach((msg) => { %>
+              <div class="alert alert-danger border rounded-4 mb-2" role="alert">
+                <%= msg %>
+              </div>
+            <% }) %>
+          </div>
+        <% } %>
+
         <div class="row g-4 g-lg-5">
           <div class="col-12 col-md-6">
             <div
@@ -53,11 +68,39 @@
               <%= product.description %>
             </p>
 
-            <div class="d-grid gap-2 d-sm-flex mb-4">
-              <a href="/" class="btn btn-apple-outline px-4 py-2 fw-medium">
-                Back to Store
-              </a>
-            </div>
+            <form method="POST" action="/cart/add/<%= product._id %>" class="mb-4">
+              <div class="mb-3">
+                <label for="productQuantity" class="form-label fw-semibold">Quantity</label>
+                <div class="d-flex align-items-center gap-3">
+                  <input
+                    type="number"
+                    id="productQuantity"
+                    name="quantity"
+                    class="form-control text-center fw-bold"
+                    value="1"
+                    min="1"
+                    max="<%= Math.min(maxCartQty, Math.max(product.stock, 1)) %>"
+                    style="max-width: 100px"
+                    <%= product.stock <= 0 ? "disabled" : "" %>
+                  />
+                  <span class="text-secondary small">
+                    Max <%= maxCartQty %> per item · Free delivery at Rs. 7,000
+                  </span>
+                </div>
+              </div>
+              <div class="d-grid gap-2 d-sm-flex">
+                <button
+                  type="submit"
+                  class="btn btn-apple flex-grow-1 py-2 fw-medium border-0"
+                  <%= product.stock <= 0 ? "disabled" : "" %>
+                >
+                  <%= product.stock > 0 ? "Add to Cart" : "Out of Stock" %>
+                </button>
+                <a href="/" class="btn btn-apple-outline px-4 py-2 fw-medium">
+                  Back to Store
+                </a>
+              </div>
+            </form>
 
             <div class="border rounded-3 p-3 bg-body-tertiary d-flex align-items-start gap-3">
               <i class="bi bi-box-seam fs-3 text-primary"></i>

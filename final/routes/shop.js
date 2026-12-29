@@ -1,6 +1,7 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const Product = require("../models/Product");
+const { MAX_CART_QTY_Q } = require("../config/constants");
 
 const router = express.Router();
 
@@ -8,7 +9,13 @@ const router = express.Router();
 router.get("/", async (req, res, next) => {
   try {
     const products = await Product.find().sort({ createdAt: 1 });
-    return res.render("index", { products });
+    return res.render("index", {
+      products,
+      flashMessages: {
+        success: req.flash("success"),
+        error: req.flash("error"),
+      },
+    });
   } catch (err) {
     return next(err);
   }
@@ -35,7 +42,14 @@ router.get("/products/:id", async (req, res, next) => {
       });
     }
 
-    return res.render("product", { product });
+    return res.render("product", {
+      product,
+      maxCartQty: MAX_CART_QTY_Q,
+      flashMessages: {
+        success: req.flash("success"),
+        error: req.flash("error"),
+      },
+    });
   } catch (err) {
     return next(err);
   }

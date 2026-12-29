@@ -2,20 +2,41 @@ const path = require("path");
 const dotenv = require("dotenv");
 const express = require("express");
 const mongoose = require("mongoose");
+const session = require("express-session");
+const flash = require("connect-flash");
 
 const shopRouter = require("./routes/shop");
+const cartRouter = require("./routes/cart");
 
 dotenv.config({ path: path.join(__dirname, ".env") });
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const MONGO_URI = process.env.MONGO_URI;
+const SESSION_SECRET =
+  process.env.SESSION_SECRET || "dev_fallback_session_secret_change_me";
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
 app.use(express.static(path.join(__dirname, "public")));
+app.use(express.urlencoded({ extended: false }));
+app.use(
+  session({
+    secret: SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      httpOnly: true,
+      sameSite: "lax",
+      maxAge: 60 * 60 * 1000,
+    },
+  }),
+);
+app.use(flash());
+
 app.use("/", shopRouter);
+app.use("/cart", cartRouter);
 
 // Catch-all 404 handler for unknown URLs
 app.use((req, res) => {

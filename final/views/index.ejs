@@ -1,6 +1,21 @@
 <%- include("partials/header", { pageTitle: "Apple Store (Clone) - Shop Mac, iPhone, iPad & More" }) %>
 
     <main>
+      <% if (typeof flashMessages !== "undefined" && (flashMessages.success.length || flashMessages.error.length)) { %>
+        <div class="container pt-4">
+          <% flashMessages.success.forEach((msg) => { %>
+            <div class="alert alert-success border rounded-4 mb-2" role="alert">
+              <%= msg %>
+            </div>
+          <% }) %>
+          <% flashMessages.error.forEach((msg) => { %>
+            <div class="alert alert-danger border rounded-4 mb-2" role="alert">
+              <%= msg %>
+            </div>
+          <% }) %>
+        </div>
+      <% } %>
+
       <section class="bg-body-tertiary py-5 text-center">
         <div class="container py-3">
           <h1 class="display-5 fw-bold">
@@ -68,12 +83,15 @@
                       <div class="fw-bold mb-3">
                         Rs. <%= Number(product.price).toFixed(2) %>
                       </div>
-                      <a
-                        href="/products/<%= product._id %>"
-                        class="btn btn-apple w-100 py-2 fw-medium border-0 text-center"
-                      >
-                        View Product
-                      </a>
+                      <form method="POST" action="/cart/add/<%= product._id %>" class="mt-auto">
+                        <button
+                          type="submit"
+                          class="btn btn-apple w-100 py-2 fw-medium border-0"
+                          <%= product.stock <= 0 ? "disabled" : "" %>
+                        >
+                          <%= product.stock > 0 ? "Add to Cart" : "Out of Stock" %>
+                        </button>
+                      </form>
                     </div>
                   </article>
                 </div>
